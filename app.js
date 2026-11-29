@@ -196,7 +196,7 @@
       function scrollToSlide(index) {
         const clamped = Math.max(0, Math.min(slides.length - 1, index));
         const slide = slides[clamped];
-        const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 28;
+        const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
         const targetLeft = Math.max(0, slide.offsetLeft - padLeft);
         track.scrollTo({ left: targetLeft, behavior: 'smooth' });
         updateIndicators(clamped);
@@ -208,7 +208,7 @@
         () => {
           clearTimeout(scrollTimer);
           scrollTimer = setTimeout(() => {
-            const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 28;
+            const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
             const scrollRef = track.scrollLeft + padLeft + 80;
             let bestIdx = 0;
             let minDist = Infinity;

@@ -40,6 +40,8 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -48,6 +50,7 @@ body {
   color: var(--white);
   line-height: 1.6;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Bilingual Toggle Rules */
@@ -681,6 +684,7 @@ button, input, select, textarea {
   padding: 96px 0 112px;
   position: relative;
   z-index: 3;
+  overflow-x: clip;
 }
 
 .section-header-center {
@@ -1667,21 +1671,24 @@ button, input, select, textarea {
   pointer-events: none;
 }
 
-/* Edge-to-Edge Horizontal Swipe & Drag Track */
+/* Container-Bounded Horizontal Swipe & Drag Track */
 .gallery-viewport {
   position: relative;
   width: 100%;
+  overflow: hidden;
 }
 
 .gallery-track {
+  position: relative;
   display: flex;
-  gap: 24px;
+  align-items: flex-start;
+  gap: 22px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  padding: 12px max(28px, calc((100vw - var(--max-w)) / 2 + 28px)) 34px;
+  padding: 14px 4px 30px;
   cursor: grab;
   user-select: none;
 }
@@ -1733,6 +1740,7 @@ button, input, select, textarea {
   object-position: center;
   display: block;
   pointer-events: none;
+  -webkit-user-drag: none;
   transition: transform 0.65s var(--ease);
 }
 
@@ -1959,9 +1967,9 @@ button, input, select, textarea {
     display: none;
   }
   .gallery-slide {
-    flex: 0 0 82vw;
-    max-width: 330px;
-    height: 510px;
+    flex: 0 0 86%;
+    max-width: 320px;
+    height: 500px;
   }
   .lightbox-arrow.is-prev {
     left: 10px;
@@ -2005,15 +2013,17 @@ button, input, select, textarea {
 }
 
 .feature-screens-track {
-  padding-top: 10px;
-  padding-bottom: 28px;
+  padding-top: 14px;
+  padding-bottom: 26px;
 }
 
 .feature-screen-card {
   position: relative;
-  flex: 0 0 264px;
-  aspect-ratio: 1320 / 2868;
-  border-radius: 26px;
+  flex: 0 0 236px;
+  width: 236px;
+  height: 513px;
+  max-width: 100%;
+  border-radius: 24px;
   overflow: hidden;
   scroll-snap-align: center;
   background: #0b0c12;
@@ -2027,7 +2037,9 @@ button, input, select, textarea {
 @media (min-width: 768px) {
   .feature-screen-card {
     scroll-snap-align: start;
-    flex: 0 0 288px;
+    flex: 0 0 264px;
+    width: 264px;
+    height: 574px;
   }
 }
 
@@ -2044,6 +2056,7 @@ button, input, select, textarea {
   object-fit: cover;
   display: block;
   pointer-events: none;
+  -webkit-user-drag: none;
 }
 
 .feature-screen-card .slide-top-bar {
@@ -2064,7 +2077,8 @@ button, input, select, textarea {
     padding-top: 40px;
   }
   .feature-screen-card {
-    flex: 0 0 74vw;
-    max-width: 280px;
+    flex: 0 0 220px;
+    width: 220px;
+    height: 478px;
   }
 }
