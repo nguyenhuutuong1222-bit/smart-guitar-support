@@ -42,7 +42,7 @@
     clearTimeout(window.__sgToastTimer);
     window.__sgToastTimer = setTimeout(() => {
       toast.classList.remove('is-visible');
-    }, 3200);
+    }, 4000);
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -87,51 +87,121 @@
       );
     }
 
-    // Store Badges Smooth Action
+    // Store Badges Pending Update Notice
     document.querySelectorAll('[data-store-badge]').forEach((badge) => {
       badge.addEventListener('click', (e) => {
         e.preventDefault();
-        const store = badge.getAttribute('data-store-badge');
+        const store = badge.getAttribute('data-store-badge') || 'Store';
         showToast(
-          `Smart Guitar hỗ trợ đầy đủ ${store} — Khám phá hình ảnh thực tế bên dưới.`,
-          `Smart Guitar supports ${store} — Explore real-world LED showcase below.`
+          `Smart Guitar trên ${store} đang chờ cập nhật — Vui lòng quay lại sau!`,
+          `Smart Guitar on ${store} is pending update — Coming soon!`
         );
-        const target = document.getElementById('showcase') || document.getElementById('how-it-works');
-        if (target) target.scrollIntoView({ behavior: 'smooth' });
       });
     });
 
     // ========================================================================
-    // INTERACTIVE SWIPE & DRAG SHOWCASE CAROUSEL + FULLSCREEN LIGHTBOX
+    // SHARED TOUCH-SWIPE & DRAG CAROUSEL + FULLSCREEN LIGHTBOX
     // ========================================================================
-    const track = document.getElementById('gallery-track');
-    const slides = track ? Array.from(track.querySelectorAll('.gallery-slide')) : [];
-    const dots = Array.from(document.querySelectorAll('.gallery-dot'));
-    const prevBtn = document.getElementById('gallery-prev-btn');
-    const nextBtn = document.getElementById('gallery-next-btn');
+    const lightbox = document.getElementById('gallery-lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbTitle = document.getElementById('lightbox-title');
+    const lbDesc = document.getElementById('lightbox-desc');
+    const lbClose = document.getElementById('lightbox-close');
+    const lbPrev = document.getElementById('lightbox-prev');
+    const lbNext = document.getElementById('lightbox-next');
+    let lbSlides = [];
+    let lbIndex = 0;
 
-    let currentSlideIdx = 0;
+    function renderLightboxSlide(idx) {
+      if (!lightbox || lbSlides.length === 0) return;
+      lbIndex = (idx + lbSlides.length) % lbSlides.length;
+      const sl = lbSlides[lbIndex];
+      const imgEl = sl.querySelector('img');
+      const lang = document.documentElement.getAttribute('data-lang') || 'vi';
+      const titleText = sl.getAttribute(lang === 'vi' ? 'data-title-vi' : 'data-title-en') || '';
+      const descText = sl.getAttribute(lang === 'vi' ? 'data-desc-vi' : 'data-desc-en') || '';
+      if (lbImg && imgEl) {
+        lbImg.src = imgEl.getAttribute('src');
+        lbImg.alt = titleText;
+      }
+      if (lbTitle) lbTitle.textContent = `${lbIndex + 1} / ${lbSlides.length} — ${titleText}`;
+      if (lbDesc) lbDesc.textContent = descText;
+    }
 
-    function scrollToSlide(index) {
+    window.__syncLightboxCaption = () => {
+      if (lightbox && lightbox.classList.contains('is-open')) {
+        renderLightboxSlide(lbIndex);
+      }
+    };
+
+    function openLightbox(slidesGroup, idx) {
+      if (!lightbox || !slidesGroup || slidesGroup.length === 0) return;
+      lbSlides = slidesGroup;
+      renderLightboxSlide(idx);
+      lightbox.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      if (!lightbox) return;
+      lightbox.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+
+    if (lbClose) lbClose.addEventListener('click', closeLightbox);
+    if (lbPrev) lbPrev.addEventListener('click', (e) => { e.stopPropagation(); renderLightboxSlide(lbIndex - 1); });
+    if (lbNext) lbNext.addEventListener('click', (e) => { e.stopPropagation(); renderLightboxSlide(lbIndex + 1); });
+    if (lightbox) {
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      let touchStartX = 0;
+      lightbox.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      lightbox.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const diff = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(diff) > 45) {
+          renderLightboxSlide(diff < 0 ? lbIndex + 1 : lbIndex - 1);
+        }
+      }, { passive: true });
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (!lightbox || !lightbox.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') renderLightboxSlide(lbIndex - 1);
+      if (e.key === 'ArrowRight') renderLightboxSlide(lbIndex + 1);
+    });
+
+    /** Initializes a swipeable, mouse-draggable carousel paired with dots, prev/next buttons, and fullscreen lightbox. */
+    function initSwipeCarousel(trackId, slideSelector, dotsSelector, prevBtnId, nextBtnId) {
+      const track = document.getElementById(trackId);
+      const slides = track ? Array.from(track.querySelectorAll(slideSelector)) : [];
+      const dots = Array.from(document.querySelectorAll(dotsSelector));
+      const prevBtn = document.getElementById(prevBtnId);
+      const nextBtn = document.getElementById(nextBtnId);
       if (!track || slides.length === 0) return;
-      const clamped = Math.max(0, Math.min(slides.length - 1, index));
-      currentSlideIdx = clamped;
-      const slide = slides[clamped];
-      const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 28;
-      const targetLeft = Math.max(0, slide.offsetLeft - padLeft);
-      track.scrollTo({ left: targetLeft, behavior: 'smooth' });
-      updateGalleryIndicators(clamped);
-    }
 
-    function updateGalleryIndicators(activeIdx) {
-      currentSlideIdx = activeIdx;
-      dots.forEach((d, idx) => d.classList.toggle('is-active', idx === activeIdx));
-      if (prevBtn) prevBtn.disabled = activeIdx <= 0;
-      if (nextBtn) nextBtn.disabled = activeIdx >= slides.length - 1;
-    }
+      let currentSlideIdx = 0;
 
-    if (track && slides.length > 0) {
-      // Sync active dot on native touch/wheel scroll
+      function updateIndicators(activeIdx) {
+        currentSlideIdx = activeIdx;
+        dots.forEach((d, idx) => d.classList.toggle('is-active', idx === activeIdx));
+        if (prevBtn) prevBtn.disabled = activeIdx <= 0;
+        if (nextBtn) nextBtn.disabled = activeIdx >= slides.length - 1;
+      }
+
+      function scrollToSlide(index) {
+        const clamped = Math.max(0, Math.min(slides.length - 1, index));
+        const slide = slides[clamped];
+        const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 28;
+        const targetLeft = Math.max(0, slide.offsetLeft - padLeft);
+        track.scrollTo({ left: targetLeft, behavior: 'smooth' });
+        updateIndicators(clamped);
+      }
+
       let scrollTimer = null;
       track.addEventListener(
         'scroll',
@@ -152,7 +222,7 @@
             if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 16) {
               bestIdx = slides.length - 1;
             }
-            updateGalleryIndicators(bestIdx);
+            updateIndicators(bestIdx);
           }, 40);
         },
         { passive: true }
@@ -164,7 +234,6 @@
         dot.addEventListener('click', () => scrollToSlide(idx));
       });
 
-      // Desktop Mouse Drag-to-Swipe Physics
       let isMouseDown = false;
       let startX = 0;
       let startScrollLeft = 0;
@@ -192,87 +261,18 @@
         track.classList.remove('is-dragging');
       });
 
-      // Fullscreen Cinema Lightbox
-      const lightbox = document.getElementById('gallery-lightbox');
-      const lbImg = document.getElementById('lightbox-img');
-      const lbTitle = document.getElementById('lightbox-title');
-      const lbDesc = document.getElementById('lightbox-desc');
-      const lbClose = document.getElementById('lightbox-close');
-      const lbPrev = document.getElementById('lightbox-prev');
-      const lbNext = document.getElementById('lightbox-next');
-      let lbIndex = 0;
-
-      function renderLightboxSlide(idx) {
-        if (!lightbox || slides.length === 0) return;
-        lbIndex = (idx + slides.length) % slides.length;
-        const sl = slides[lbIndex];
-        const imgEl = sl.querySelector('img');
-        const lang = document.documentElement.getAttribute('data-lang') || 'vi';
-        const titleText = sl.getAttribute(lang === 'vi' ? 'data-title-vi' : 'data-title-en') || '';
-        const descText = sl.getAttribute(lang === 'vi' ? 'data-desc-vi' : 'data-desc-en') || '';
-        if (lbImg && imgEl) {
-          lbImg.src = imgEl.getAttribute('src');
-          lbImg.alt = titleText;
-        }
-        if (lbTitle) lbTitle.textContent = `${lbIndex + 1} / ${slides.length} — ${titleText}`;
-        if (lbDesc) lbDesc.textContent = descText;
-      }
-      window.__syncLightboxCaption = () => {
-        if (lightbox && lightbox.classList.contains('is-open')) {
-          renderLightboxSlide(lbIndex);
-        }
-      };
-
-      function openLightbox(idx) {
-        if (!lightbox) return;
-        renderLightboxSlide(idx);
-        lightbox.classList.add('is-open');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function closeLightbox() {
-        if (!lightbox) return;
-        lightbox.classList.remove('is-open');
-        document.body.style.overflow = '';
-      }
-
       slides.forEach((sl, idx) => {
         sl.addEventListener('click', () => {
-          if (draggedDistance > 8) return; // Ignore click at end of mouse drag
-          openLightbox(idx);
+          if (draggedDistance > 8) return;
+          openLightbox(slides, idx);
         });
       });
 
-      if (lbClose) lbClose.addEventListener('click', closeLightbox);
-      if (lbPrev) lbPrev.addEventListener('click', (e) => { e.stopPropagation(); renderLightboxSlide(lbIndex - 1); });
-      if (lbNext) lbNext.addEventListener('click', (e) => { e.stopPropagation(); renderLightboxSlide(lbIndex + 1); });
-      if (lightbox) {
-        lightbox.addEventListener('click', (e) => {
-          if (e.target === lightbox) closeLightbox();
-        });
-        // Touch swipe left/right inside Lightbox
-        let touchStartX = 0;
-        lightbox.addEventListener('touchstart', (e) => {
-          if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
-        }, { passive: true });
-        lightbox.addEventListener('touchend', (e) => {
-          if (!e.changedTouches || !e.changedTouches[0]) return;
-          const diff = e.changedTouches[0].clientX - touchStartX;
-          if (Math.abs(diff) > 45) {
-            renderLightboxSlide(diff < 0 ? lbIndex + 1 : lbIndex - 1);
-          }
-        }, { passive: true });
-      }
-
-      window.addEventListener('keydown', (e) => {
-        if (!lightbox || !lightbox.classList.contains('is-open')) return;
-        if (e.key === 'Escape') closeLightbox();
-        if (e.key === 'ArrowLeft') renderLightboxSlide(lbIndex - 1);
-        if (e.key === 'ArrowRight') renderLightboxSlide(lbIndex + 1);
-      });
-
-      updateGalleryIndicators(0);
+      updateIndicators(0);
     }
+
+    initSwipeCarousel('gallery-track', '.gallery-slide', '#showcase .gallery-dot', 'gallery-prev-btn', 'gallery-next-btn');
+    initSwipeCarousel('feature-screens-track', '.feature-screen-card', '#how-it-works .gallery-dot', 'features-prev-btn', 'features-next-btn');
 
     // Copy Official Support Email
     const copyBtn = document.getElementById('copy-email-btn');
@@ -329,22 +329,32 @@
       searchInput.addEventListener('input', filterFaq);
     }
 
-    // Direct Support Mailto Form
+    // Direct Support Form -> Open Gmail Web Compose (with Mail App fallback)
+    const SUPPORT_EMAIL = 'nguyenhuutuong1222@gmail.com';
+    function buildSupportPayload() {
+      const device = document.getElementById('ticket-device')?.value || 'iOS / Android';
+      const topic = document.getElementById('ticket-topic')?.value || 'General Support';
+      const msg = document.getElementById('ticket-message')?.value.trim() || '';
+      const subject = `[Smart Guitar Support] ${topic} (${device})`;
+      const body = `Device / OS: ${device}\nTopic: ${topic}\n\nDetails:\n${msg}\n`;
+      return {
+        gmailUrl: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SUPPORT_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+        mailtoUrl: `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+      };
+    }
+
     const form = document.getElementById('support-ticket-form');
     if (form) {
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const device = document.getElementById('ticket-device')?.value || 'iOS / Android';
-        const topic = document.getElementById('ticket-topic')?.value || 'General Support';
-        const msg = document.getElementById('ticket-message')?.value.trim() || '';
-        const subject = encodeURIComponent(`[Smart Guitar Support] ${topic} (${device})`);
-        const body = encodeURIComponent(
-          `Device / OS: ${device}\nTopic: ${topic}\n\nDetails:\n${msg}\n`
-        );
-        window.location.href = `mailto:nguyenhuutuong1222@gmail.com?subject=${subject}&body=${body}`;
+        const { gmailUrl, mailtoUrl } = buildSupportPayload();
+        const opened = window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+        if (!opened) {
+          window.location.href = mailtoUrl;
+        }
         showToast(
-          'Đang mở ứng dụng Email với nội dung hỗ trợ đã điền sẵn...',
-          'Opening your mail client with pre-filled support details...'
+          'Đã mở tab Gmail với nội dung hỗ trợ điền sẵn — Bạn chỉ cần bấm Gửi!',
+          'Opened Gmail compose with your support message pre-filled!'
         );
       });
     }
