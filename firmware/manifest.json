@@ -7,7 +7,7 @@
   "size": 1580976,
   "plainSize": 1580912,
   "sha256": "4450e56adb915b457a8da5cb64d19e72b6933bd2608f25edb575f6be23a88bf7",
-  "changelog_vi": "Cập nhật Firmware mã hóa AES-256 OTA không dây (BLE & Wi-Fi), xác thực HMAC-SHA256 và tự động khôi phục chống lỗi mạch.",
-  "changelog_en": "Encrypted AES-256 wireless OTA firmware update (BLE & Wi-Fi) with HMAC-SHA256 authentication and anti-brick auto-rollback.",
+  "changelog_vi": "Cải thiện độ ổn định kết nối và hiệu năng đèn LED.",
+  "changelog_en": "Improved connection stability and LED performance.",
   "releasedAt": "2026-12-12"
 }

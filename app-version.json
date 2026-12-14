@@ -1,0 +1,15 @@
+{
+  "android": {
+    "latestVersion": "1.0.51",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.smartguitar.app",
+    "notes_vi": "",
+    "notes_en": ""
+  },
+  "ios": {
+    "latestVersion": "1.0.0",
+    "storeUrl": "",
+    "notes_vi": "",
+    "notes_en": ""
+  }
+}
+

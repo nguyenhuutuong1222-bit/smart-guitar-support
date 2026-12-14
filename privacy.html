@@ -9,8 +9,8 @@
     content="Official Privacy Policy & Apple App Privacy Transparency Report for Smart Guitar on iOS and Android." />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="apple-touch-icon" href="assets/icon.png" />
-  <link rel="stylesheet" href="styles.css?v=4.2" />
-  <script src="app.js?v=4.2"></script>
+  <link rel="stylesheet" href="styles.css?v=4.5" />
+  <script src="app.js?v=4.5"></script>
 </head>
 
 <body>
@@ -41,6 +41,10 @@
             <span data-vi>Tính năng</span>
             <span data-en>How it works</span>
           </a>
+          <a href="index.html#firmware" class="nav-link">
+            <span data-vi>Firmware</span>
+            <span data-en>Firmware</span>
+          </a>
           <a href="index.html#support" class="nav-link">
             <span data-vi>Hỗ trợ</span>
             <span data-en>Support</span>
@@ -70,8 +74,8 @@
         <h1 data-vi>Chính sách Quyền riêng tư</h1>
         <h1 data-en>Privacy Policy</h1>
         <p style="color:rgba(255,255,255,0.75); font-size:0.98rem;">
-          <span data-vi>Ứng dụng: <strong>Smart Guitar - Học Đàn Trực Quan</strong> • Ngày hiệu lực: 12/12/2026</span>
-          <span data-en>Application: <strong>Smart Guitar</strong> (iOS & Android) • Effective Date: December 12,
+          <span data-vi>Ứng dụng: <strong>Smart Guitar - Học Đàn Trực Quan</strong> • Ngày hiệu lực: 14/12/2026</span>
+          <span data-en>Application: <strong>Smart Guitar</strong> (iOS & Android) • Effective Date: December 14,
             2026</span>
         </p>
       </div>
@@ -120,10 +124,10 @@
         <div class="ph-card">
           <span class="ph-badge" data-vi>100% Cục bộ</span>
           <span class="ph-badge" data-en>100% Offline</span>
-          <h3 data-vi>Tiến độ & Tệp .GP</h3>
-          <h3 data-en>Progress & .GP Files</h3>
-          <p data-vi>Lịch sử bài học và tệp bản nhạc Guitar Pro lưu hoàn toàn trên bộ nhớ riêng của thiết bị.</p>
-          <p data-en>Practice streaks and imported Guitar Pro files remain strictly inside your device sandbox.</p>
+          <h3 data-vi>Tiến độ, .GP & Âm thanh</h3>
+          <h3 data-en>Progress, .GP & Audio</h3>
+          <p data-vi>Lịch sử bài học, tệp bản nhạc Guitar Pro và tệp âm thanh được xử lý hoàn toàn trên bộ nhớ riêng của thiết bị.</p>
+          <p data-en>Practice streaks, imported Guitar Pro files, and audio files remain strictly on-device inside your sandbox.</p>
         </div>
 
         <div class="ph-card">
@@ -190,9 +194,15 @@
                 <strong data-vi>Bluetooth BLE (Cần đàn đèn LED thông minh)</strong>
                 <strong data-en>Bluetooth BLE (Smart LED Fretboard)</strong>
                 <span data-vi>Dùng để truyền tín hiệu vị trí bấm hợp âm sang mạch đèn LED trên đàn thông minh. Không
-                  dùng Bluetooth để định vị hay quét thiết bị nền.</span>
+                  dùng Bluetooth để định vị hay quét thiết bị nền. Trên Android 12 trở lên, ứng dụng dùng cờ
+                  <code>neverForLocation</code>; trên Android 11 trở xuống, hệ điều hành yêu cầu quyền Vị trí
+                  (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>, giới hạn tối đa
+                  <code>maxSdkVersion="30"</code>) chỉ để quét thiết bị BLE ở gần và tuyệt đối không thu thập tọa độ GPS.</span>
                 <span data-en>Used solely to pair with compatible Smart Guitar LED hardware to illuminate chord
-                  positions. Never used for location tracking.</span>
+                  positions. Never used for location tracking. Configured with <code>neverForLocation</code> on Android
+                  12+; on Android 11 and earlier, the OS requires Location permission (<code>ACCESS_FINE_LOCATION</code>,
+                  <code>ACCESS_COARSE_LOCATION</code>, capped at <code>maxSdkVersion="30"</code>) solely to discover
+                  nearby BLE devices and never collects GPS coordinates.</span>
               </div>
 
               <div class="perm-box">
@@ -205,25 +215,32 @@
               </div>
 
               <div class="perm-box">
-                <strong data-vi>Tệp bản nhạc do bạn chọn (.gp, .gp5, .gpx)</strong>
-                <strong data-en>User-Selected Tab Files (.gp, .gp5, .gpx)</strong>
-                <span data-vi>Ứng dụng chỉ đọc tệp bản nhạc Guitar Pro mà bạn chủ động chọn mở thông qua hộp thoại hệ
-                  thống (Files / Document Picker).</span>
-                <span data-en>The app only reads Guitar Pro tab files explicitly selected by you via the native OS
-                  document picker.</span>
+                <strong data-vi>Tệp bản nhạc (.gp, .gp3, .gp4, .gp5, .gpx) & Âm thanh (MP3/WAV/M4A)</strong>
+                <strong data-en>User-Selected Tab (.gp, .gp3, .gp4, .gp5, .gpx) & Audio Files (MP3/WAV/M4A)</strong>
+                <span data-vi>Ứng dụng chỉ đọc và xử lý 100% cục bộ trên thiết bị các tệp bản nhạc Guitar Pro hoặc tệp âm
+                  thanh (cho tính năng chuyển âm thanh sang Tab) do bạn chủ động chọn qua hộp thoại hệ thống (Files /
+                  Document Picker), cũng như xuất tệp <code>.gp</code> khi bạn yêu cầu lưu. Tệp không bao giờ được tải
+                  lên máy chủ.</span>
+                <span data-en>The app only reads and processes locally on-device Guitar Pro tab files or audio files
+                  (for Audio-to-Tab conversion) explicitly selected by you via the native OS document picker, and saves
+                  exported <code>.gp</code> files at your request. Files are never uploaded to any server.</span>
               </div>
 
               <div class="perm-box">
-                <strong data-vi>Cập nhật Firmware mạch đàn LED (ESP32 OTA)</strong>
-                <strong data-en>Guitar LED Hardware Firmware Updates (ESP32 OTA)</strong>
-                <span data-vi>Chỉ khi bạn chủ động kiểm tra và tải bản cập nhật firmware cho phần cứng Smart Guitar, ứng
-                  dụng mới tải tệp cấu hình và gói mã hóa <code>.enc</code> tĩnh qua HTTPS từ máy chủ GitHub Pages
-                  (<code>nguyenhuutuong1222-bit.github.io</code>) mà không gửi bất kỳ dữ liệu cá nhân hay mã định danh
-                  nào.</span>
-                <span data-en>Only when you explicitly check for or download an accessory firmware update, the app
-                  fetches static metadata and encrypted <code>.enc</code> firmware files over HTTPS from GitHub Pages
-                  (<code>nguyenhuutuong1222-bit.github.io</code>) without transmitting any personal data or
-                  identifiers.</span>
+                <strong data-vi>Thông báo phiên bản & Cập nhật phần mềm cần đàn</strong>
+                <strong data-en>App Version Checks & Smart Guitar Firmware Updates</strong>
+                <span data-vi>Khi thiết bị có Internet, ứng dụng có thể kiểm tra tệp phiên bản tĩnh
+                  (<code>app-version.json</code>) để nhắc khi có bản mới trên Google Play/App Store, hoặc kiểm tra
+                  (<code>manifest.json</code>) và tải gói cập nhật phần cứng cần đàn Smart Guitar qua kết nối HTTPS từ
+                  máy chủ GitHub Pages (<code>nguyenhuutuong1222-bit.github.io</code>) sau khi bạn xác nhận. Ứng dụng
+                  không gửi bất kỳ dữ liệu cá nhân hay mã định danh nào (chỉ có dữ liệu yêu cầu HTTPS tiêu chuẩn như địa
+                  chỉ IP và User-Agent gửi tới máy chủ lưu trữ tĩnh).</span>
+                <span data-en>While online, the app may fetch a static version file (<code>app-version.json</code>) to
+                  notify you of newer Google Play/App Store releases, or check release metadata
+                  (<code>manifest.json</code>) and, upon your confirmation, download static Smart Guitar hardware
+                  update files over HTTPS from GitHub Pages (<code>nguyenhuutuong1222-bit.github.io</code>). No
+                  personal data or identifiers are collected or transmitted (only standard HTTPS request metadata such as
+                  IP address and User-Agent).</span>
               </div>
 
               <div class="perm-box">
@@ -263,17 +280,17 @@
           </section>
 
           <section id="sec-children" class="legal-block">
-            <h2 data-vi>4. Quyền riêng tư của trẻ em (COPPA & GDPR-K)</h2>
-            <h2 data-en>4. Children's Privacy (COPPA & Global Standards)</h2>
+            <h2 data-vi>4. Quyền riêng tư của trẻ em (Tuân thủ COPPA)</h2>
+            <h2 data-en>4. Children's Privacy (COPPA Compliance)</h2>
             <p data-vi>
-              Smart Guitar là ứng dụng giáo dục âm nhạc lành mạnh phù hợp cho mọi lứa tuổi. Vì ứng dụng không thu thập
-              dữ liệu cá nhân, không chứa quảng cáo và không có tính năng trò chuyện công khai, trẻ em hoàn toàn an toàn
-              khi học đàn trên ứng dụng.
+              Smart Guitar dành cho đối tượng người dùng phổ thông từ 13 tuổi trở lên. Vì ứng dụng không thu thập dữ liệu
+              cá nhân, không chứa quảng cáo và không có tính năng trò chuyện công khai, chúng tôi tuân thủ COPPA và không
+              cố ý thu thập bất kỳ dữ liệu cá nhân nào từ trẻ em dưới 13 tuổi.
             </p>
             <p data-en>
-              Smart Guitar is a family-friendly music education app safe for learners of all ages. Because we collect
-              zero personal information and display zero third-party advertisements, children's privacy is inherently
-              protected.
+              Smart Guitar is intended for general audiences aged 13 and older. Because we collect zero personal
+              information and display zero third-party advertisements, we comply with COPPA and do not knowingly collect
+              personal information from children under 13.
             </p>
           </section>
 
