@@ -6,8 +6,40 @@
   "url": "https://nguyenhuutuong1222-bit.github.io/smart-guitar-support/firmware/sg_c3_v1.1.2.enc",
   "size": 1581680,
   "plainSize": 1581616,
-  "sha256": "156e62affb330b884b2d2fd4ae6e389b0f0dedba57c788b2c9308c9a53db8f86",
+  "sha256": "b02d9c51fcddb047f66b3e29f424c24a27582efa7e5af106daaad50a01a66600",
   "changelog_vi": "Rút ngắn thời gian nhấn giữ nút đổi chế độ Wi-Fi / Bluetooth từ 3 giây xuống 2 giây.",
   "changelog_en": "Reduced button hold duration to switch between Wi-Fi and Bluetooth mode from 3s to 2s.",
-  "releasedAt": "2026-12-15"
+  "releasedAt": "2026-12-15",
+  "models": {
+    "SG_ESP32C3_132": {
+      "hwModel": "SG_ESP32C3_132",
+      "label_vi": "Acoustic Guitar",
+      "label_en": "Acoustic Guitar",
+      "version": "1.1.2",
+      "format": "sgot-v1",
+      "minAppVersion": "1.0.50",
+      "url": "https://nguyenhuutuong1222-bit.github.io/smart-guitar-support/firmware/sg_c3_v1.1.2.enc",
+      "size": 1581680,
+      "plainSize": 1581616,
+      "sha256": "b02d9c51fcddb047f66b3e29f424c24a27582efa7e5af106daaad50a01a66600",
+      "changelog_vi": "Rút ngắn thời gian nhấn giữ nút đổi chế độ Wi-Fi / Bluetooth từ 3 giây xuống 2 giây.",
+      "changelog_en": "Reduced button hold duration to switch between Wi-Fi and Bluetooth mode from 3s to 2s.",
+      "releasedAt": "2026-12-15"
+    },
+    "SG_ESP32C3_ELEC_132": {
+      "hwModel": "SG_ESP32C3_ELEC_132",
+      "label_vi": "Electric Guitar",
+      "label_en": "Electric Guitar",
+      "version": "1.1.2",
+      "format": "sgot-v1",
+      "minAppVersion": "1.0.50",
+      "url": "https://nguyenhuutuong1222-bit.github.io/smart-guitar-support/firmware/sg_c3_elec_v1.1.2.enc",
+      "size": 1581680,
+      "plainSize": 1581616,
+      "sha256": "3808f81ec2510c15069444ed441deac1ee05a28e568525053e5c978d9743ab29",
+      "changelog_vi": "Rút ngắn thời gian nhấn giữ nút đổi chế độ Wi-Fi / Bluetooth từ 3 giây xuống 2 giây.",
+      "changelog_en": "Reduced button hold duration to switch between Wi-Fi and Bluetooth mode from 3s to 2s.",
+      "releasedAt": "2026-12-15"
+    }
+  }
 }
