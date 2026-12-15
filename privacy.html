@@ -4,12 +4,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — Smart Guitar (iOS & Android)</title>
+  <title>Privacy Policy — Smart Guitar (iOS)</title>
   <meta name="description"
-    content="Official Privacy Policy & Apple App Privacy Transparency Report for Smart Guitar on iOS and Android." />
+    content="Official Privacy Policy & Apple App Privacy Transparency Report for Smart Guitar on iOS (App Store)." />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="apple-touch-icon" href="assets/icon.png" />
   <link rel="stylesheet" href="styles.css?v=4.5" />
+  <style>
+    .platform-switch{display:inline-flex;gap:6px;margin-top:14px;padding:4px;border-radius:12px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);flex-wrap:wrap}
+    .platform-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;font-size:0.84rem;font-weight:700;text-decoration:none;color:rgba(255,255,255,0.78);transition:all .15s ease}
+    .platform-pill:hover{color:#fff;background:rgba(255,255,255,0.08)}
+    .platform-pill.is-active{background:#f1c166;color:#111318}
+  </style>
   <script src="app.js?v=4.5"></script>
 </head>
 
@@ -68,16 +74,23 @@
     <div class="container privacy-banner-inner">
       <div>
         <span class="support-eyebrow" style="margin-bottom:6px;">
-          <span data-vi>Minh bạch dữ liệu App Store & Google Play</span>
-          <span data-en>App Store & Google Play Privacy Transparency</span>
+          <span data-vi>Minh bạch dữ liệu Apple App Store (iOS)</span>
+          <span data-en>Apple App Store Privacy Transparency (iOS)</span>
         </span>
-        <h1 data-vi>Chính sách Quyền riêng tư</h1>
-        <h1 data-en>Privacy Policy</h1>
+        <h1 data-vi>Chính sách Quyền riêng tư — iOS</h1>
+        <h1 data-en>Privacy Policy — iOS</h1>
         <p style="color:rgba(255,255,255,0.75); font-size:0.98rem;">
-          <span data-vi>Ứng dụng: <strong>Smart Guitar - Học Đàn Trực Quan</strong> (iOS &amp; Android) • Ngày hiệu lực: 15/12/2026</span>
-          <span data-en>Application: <strong>Smart Guitar</strong> (iOS &amp; Android) • Effective Date: December 15,
-            2026</span>
+          <span data-vi>Ứng dụng: <strong>Smart Guitar - Học Đàn Trực Quan</strong> (iOS / iPadOS) • Ngày hiệu lực: 15/12/2026</span>
+          <span data-en>Application: <strong>Smart Guitar</strong> (iOS / iPadOS) • Effective Date: December 15, 2026</span>
         </p>
+        <div class="platform-switch" role="navigation" aria-label="Platform Privacy Policy">
+          <a href="privacy.html" class="platform-pill is-active">
+            <span>iOS (App Store)</span>
+          </a>
+          <a href="privacy-android.html" class="platform-pill">
+            <span>Android (Google Play)</span>
+          </a>
+        </div>
       </div>
 
       <div class="privacy-seal-gold">
@@ -89,10 +102,10 @@
           </svg>
         </div>
         <div>
-          <strong style="display:block; font-size:1.02rem; color:#fff;" data-vi>Không Tài Khoản • Không Quảng Cáo</strong>
-          <strong style="display:block; font-size:1.02rem; color:#fff;" data-en>No Account • Zero Ads</strong>
-          <span style="font-size:0.82rem; color:var(--gold);" data-vi>0 Advertising ID • Chỉ xử lý tối thiểu &amp; minh bạch</span>
-          <span style="font-size:0.82rem; color:var(--gold);" data-en>Zero Ad Tracking • Minimal &amp; Transparent</span>
+          <strong style="display:block; font-size:1.02rem; color:#fff;" data-vi>Không Thu Thập Dữ Liệu</strong>
+          <strong style="display:block; font-size:1.02rem; color:#fff;" data-en>Data Not Collected</strong>
+          <span style="font-size:0.82rem; color:var(--gold);" data-vi>0 Theo dõi • 0 Quảng cáo • 0 SDK thống kê</span>
+          <span style="font-size:0.82rem; color:var(--gold);" data-en>0 Trackers • 0 Ads • 0 Analytics SDKs</span>
         </div>
       </div>
     </div>
@@ -101,15 +114,15 @@
   <!-- Clean Alabaster Editorial Privacy Report -->
   <main class="privacy-body-section">
     <div class="container">
-      <!-- 4 Privacy Summary Cards -->
+      <!-- 4 Apple Nutrition Summary Cards -->
       <div class="privacy-highlights">
         <div class="ph-card">
           <span class="ph-badge" data-vi>0 Thu thập</span>
           <span class="ph-badge" data-en>Zero Collection</span>
           <h3 data-vi>Định danh cá nhân</h3>
           <h3 data-en>Personal Identity</h3>
-          <p data-vi>Không yêu cầu đăng ký tài khoản, không thu thập tên, danh bạ, ảnh, tọa độ GPS hay mã quảng cáo.</p>
-          <p data-en>No sign-up required. Never collects your name, contacts, photos, GPS coordinates, or Ad IDs.</p>
+          <p data-vi>Không yêu cầu đăng ký tài khoản, không thu thập tên, email, danh bạ hay vị trí GPS.</p>
+          <p data-en>No sign-up required. Never collects your name, email, contacts, or location.</p>
         </div>
 
         <div class="ph-card">
@@ -126,74 +139,68 @@
           <span class="ph-badge" data-en>100% Offline</span>
           <h3 data-vi>Tiến độ, .GP &amp; Âm thanh</h3>
           <h3 data-en>Progress, .GP &amp; Audio</h3>
-          <p data-vi>Lịch sử bài học, tệp bản nhạc Guitar Pro và tệp âm thanh được xử lý hoàn toàn trên thiết bị của bạn.</p>
-          <p data-en>Practice streaks, imported Guitar Pro files, and audio files remain strictly on-device inside your sandbox.</p>
+          <p data-vi>Lịch sử bài học, tệp bản nhạc Guitar Pro và tệp âm thanh được xử lý hoàn toàn trên bộ nhớ riêng của iPhone/iPad.</p>
+          <p data-en>Practice streaks, imported Guitar Pro files, and audio files remain strictly on-device inside your iOS sandbox.</p>
         </div>
 
         <div class="ph-card">
-          <span class="ph-badge" data-vi>Minh bạch Firebase</span>
-          <span class="ph-badge" data-en>Transparent Telemetry</span>
-          <h3 data-vi>Quảng cáo &amp; Thống kê</h3>
-          <h3 data-en>Ads &amp; Android Analytics</h3>
-          <p data-vi>0 quảng cáo bên thứ ba (Zero IDFA/AD_ID). Bản iOS không dùng SDK thống kê; bản Android chỉ dùng Firebase Analytics ẩn danh &amp; Firestore cho Góp ý tự nguyện.</p>
-          <p data-en>Zero third-party ad networks (Zero IDFA/AD_ID). iOS uses zero analytics SDKs; Android uses anonymous Firebase Analytics &amp; voluntary Firestore feedback.</p>
+          <span class="ph-badge" data-vi>Không theo dõi</span>
+          <span class="ph-badge" data-en>Zero Tracking</span>
+          <h3 data-vi>SDK Quảng cáo &amp; Thống kê</h3>
+          <h3 data-en>Ad &amp; Analytics SDKs</h3>
+          <p data-vi>Không nhúng mạng quảng cáo bên thứ ba, không dùng SDK thống kê, không theo dõi chéo ứng dụng (Zero IDFA).</p>
+          <p data-en>Free from third-party ad networks, analytics SDKs, behavioral profiling, or cross-app tracking (Zero IDFA).</p>
         </div>
       </div>
 
       <!-- 2-Column Sticky TOC + Editorial Legal Sheet -->
       <div class="legal-layout">
         <aside class="legal-toc">
-          <div class="legal-toc-title" data-vi>Mục lục chính sách</div>
-          <div class="legal-toc-title" data-en>Contents</div>
-          <a href="#sec-overview"><span data-vi>1. Dữ liệu xử lý &amp; Cam kết</span><span data-en>1. Overview &amp; Data</span></a>
-          <a href="#sec-permissions"><span data-vi>2. Quyền thiết bị &amp; Trực tuyến</span><span data-en>2. Permissions &amp; Online</span></a>
-          <a href="#sec-storage"><span data-vi>3. Lưu trữ &amp; Xóa dữ liệu</span><span data-en>3. Storage &amp;
-              Deletion</span></a>
-          <a href="#sec-children"><span data-vi>4. An toàn cho trẻ em</span><span data-en>4. Children's
-              Privacy</span></a>
-          <a href="#sec-contact"><span data-vi>5. Liên hệ nhà phát triển</span><span data-en>5. Developer
-              Contact</span></a>
+          <div class="legal-toc-title" data-vi>Mục lục chính sách (iOS)</div>
+          <div class="legal-toc-title" data-en>Contents (iOS)</div>
+          <a href="#sec-overview"><span data-vi>1. Cam kết chung</span><span data-en>1. Overview</span></a>
+          <a href="#sec-permissions"><span data-vi>2. Quyền truy cập iOS</span><span data-en>2. iOS Permissions</span></a>
+          <a href="#sec-storage"><span data-vi>3. Lưu trữ &amp; Xóa dữ liệu</span><span data-en>3. Storage &amp; Deletion</span></a>
+          <a href="#sec-children"><span data-vi>4. An toàn cho trẻ em</span><span data-en>4. Children's Privacy</span></a>
+          <a href="#sec-contact"><span data-vi>5. Liên hệ nhà phát triển</span><span data-en>5. Developer Contact</span></a>
         </aside>
 
         <div class="legal-sheet">
           <section id="sec-overview" class="legal-block">
-            <h2 data-vi>1. Dữ liệu chúng tôi xử lý &amp; Cam kết riêng tư</h2>
-            <h2 data-en>1. Data We Process &amp; Privacy Commitment</h2>
+            <h2 data-vi>1. Cam kết bảo vệ quyền riêng tư tuyệt đối (Phiên bản iOS)</h2>
+            <h2 data-en>1. Our Commitment to Complete Privacy (iOS)</h2>
             <p data-vi>
-              <strong>Smart Guitar - Học Đàn Trực Quan</strong> (phát hành trên Apple App Store và Google Play) được xây
-              dựng theo triết lý <em>Offline-First &amp; Privacy-by-Design</em>. Chúng tôi không yêu cầu tạo tài khoản,
-              không thu thập họ tên, số điện thoại, danh bạ, ảnh, vị trí GPS, bản ghi âm hay mã quảng cáo
-              (<code>IDFA</code> / <code>AD_ID</code>), và <strong>không bán dữ liệu người dùng</strong>.
+              <strong>Smart Guitar - Học Đàn Trực Quan</strong> trên <strong>Apple App Store (iOS / iPadOS)</strong> được
+              xây dựng theo triết lý <em>Offline-First &amp; Privacy-by-Design</em>. Chúng tôi <strong>không tích hợp SDK
+                thống kê hay theo dõi, không vận hành máy chủ thu thập dữ liệu người dùng</strong>, không yêu cầu tạo
+              tài khoản và không bán hay chia sẻ bất kỳ thông tin nào cho bên thứ ba.
             </p>
             <p data-en>
-              <strong>Smart Guitar</strong> (available on Apple App Store and Google Play) is engineered with an
-              <em>Offline-First &amp; Privacy-by-Design</em> architecture. No account registration is required, we do
-              not collect your name, phone number, contacts, photos, GPS location, audio recordings, or advertising IDs
-              (<code>IDFA</code> / <code>AD_ID</code>), and we <strong>never sell user data</strong>.
+              <strong>Smart Guitar</strong> on the <strong>Apple App Store (iOS / iPadOS)</strong> is engineered with an
+              <em>Offline-First &amp; Privacy-by-Design</em> architecture. We integrate <strong>zero analytics or
+                tracking SDKs</strong>, do <strong>not collect, transmit, rent, or sell any personal data</strong> to
+              external servers or third parties, and require no account registration.
             </p>
-            <ul data-vi>
-              <li><strong>Phiên bản iOS:</strong> Không tích hợp SDK thống kê hay theo dõi người dùng; toàn bộ hoạt động diễn ra cục bộ trên thiết bị.</li>
-              <li><strong>Thống kê ẩn danh trên Android (Google Firebase Analytics):</strong> Khi có Internet, ứng dụng Android ghi nhận dữ liệu tương tác ẩn danh (lượt mở ứng dụng, tính năng sử dụng, thông số chẩn đoán cơ bản) để cải thiện độ ổn định. Tính năng thu thập mã quảng cáo (<code>AD_ID</code>) và cá nhân hóa quảng cáo đã được <strong>tắt hoàn toàn</strong>.</li>
-              <li><strong>Góp ý &amp; Báo lỗi trên Android (Google Cloud Firestore):</strong> Chỉ lưu trữ khi bạn chủ động điền và bấm gửi biểu mẫu trong <em>Cài đặt → Góp ý &amp; Báo lỗi</em> (phân loại, mức đánh giá, nội dung góp ý, phiên bản ứng dụng, dòng máy Android và thông tin liên hệ tùy chọn).</li>
-            </ul>
-            <ul data-en>
-              <li><strong>iOS App:</strong> Contains zero analytics or tracking SDKs; all core features operate strictly locally on your device.</li>
-              <li><strong>Anonymous Analytics on Android (Google Firebase Analytics):</strong> When online, the Android app collects anonymous usage metrics (app opens, feature usage, basic diagnostics) to improve stability. Advertising ID (<code>AD_ID</code>) collection and ad personalization signals are <strong>explicitly disabled</strong>.</li>
-              <li><strong>Feedback &amp; Bug Reports on Android (Google Cloud Firestore):</strong> Stored solely when you voluntarily submit the in-app form under <em>Settings → Feedback &amp; Bug Report</em> (category, rating, message, app version, Android device model, and optional contact details).</li>
-            </ul>
+            <p data-vi>
+              <em>Lưu ý:</em> Nếu bạn đang sử dụng phiên bản Android trên Google Play, vui lòng xem
+              <a href="privacy-android.html" style="color:#b57c1c; font-weight:700; text-decoration:underline;">Chính sách Quyền riêng tư dành cho Android tại đây</a>.
+            </p>
+            <p data-en>
+              <em>Note:</em> If you are using the Android version on Google Play, please view our
+              <a href="privacy-android.html" style="color:#b57c1c; font-weight:700; text-decoration:underline;">Android Privacy Policy here</a>.
+            </p>
           </section>
 
           <section id="sec-permissions" class="legal-block">
-            <h2 data-vi>2. Giải trình minh bạch các quyền phần cứng</h2>
-            <h2 data-en>2. Hardware & System Permissions Explained</h2>
+            <h2 data-vi>2. Giải trình minh bạch các quyền phần cứng trên iOS</h2>
+            <h2 data-en>2. iOS Hardware &amp; System Permissions Explained</h2>
             <p data-vi>Ứng dụng chỉ yêu cầu quyền truy cập phần cứng đúng thời điểm bạn mở tính năng tương ứng:</p>
-            <p data-en>Smart Guitar requests system permissions strictly when you activate the corresponding studio
-              feature:</p>
+            <p data-en>Smart Guitar requests iOS permissions strictly when you activate the corresponding studio feature:</p>
 
             <div class="perm-grid">
               <div class="perm-box">
-                <strong data-vi>Microphone (Máy chỉnh dây & Nhận diện nốt)</strong>
-                <strong data-en>Microphone (Chromatic Tuner & Pitch DSP)</strong>
+                <strong data-vi>Microphone (Máy chỉnh dây &amp; Nhận diện nốt)</strong>
+                <strong data-en>Microphone (Chromatic Tuner &amp; Pitch DSP)</strong>
                 <span data-vi>Dùng để đo tần số âm thanh dây đàn theo thời gian thực. Luồng âm thanh được giải phóng
                   ngay trong bộ nhớ tạm (RAM) và không bao giờ được lưu thành tệp ghi âm.</span>
                 <span data-en>Used exclusively for real-time frequency detection when tuning or practicing. Audio
@@ -203,16 +210,10 @@
               <div class="perm-box">
                 <strong data-vi>Bluetooth BLE (Cần đàn đèn LED thông minh)</strong>
                 <strong data-en>Bluetooth BLE (Smart LED Fretboard)</strong>
-                <span data-vi>Dùng để truyền tín hiệu vị trí bấm hợp âm sang mạch đèn LED trên đàn thông minh. Không
-                  dùng Bluetooth để định vị hay quét thiết bị nền. Trên Android 12 trở lên, ứng dụng dùng cờ
-                  <code>neverForLocation</code>; trên Android 11 trở xuống, hệ điều hành yêu cầu quyền Vị trí
-                  (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>, giới hạn tối đa
-                  <code>maxSdkVersion="30"</code>) chỉ để quét thiết bị BLE ở gần và tuyệt đối không thu thập tọa độ GPS.</span>
-                <span data-en>Used solely to pair with compatible Smart Guitar LED hardware to illuminate chord
-                  positions. Never used for location tracking. Configured with <code>neverForLocation</code> on Android
-                  12+; on Android 11 and earlier, the OS requires Location permission (<code>ACCESS_FINE_LOCATION</code>,
-                  <code>ACCESS_COARSE_LOCATION</code>, capped at <code>maxSdkVersion="30"</code>) solely to discover
-                  nearby BLE devices and never collects GPS coordinates.</span>
+                <span data-vi>Dùng để truyền tín hiệu vị trí bấm hợp âm sang mạch đèn LED trên đàn thông minh qua
+                  CoreBluetooth. Không dùng Bluetooth để định vị hay theo dõi thiết bị.</span>
+                <span data-en>Used solely to pair with compatible Smart Guitar LED hardware via CoreBluetooth to
+                  illuminate chord positions. Never used for location tracking.</span>
               </div>
 
               <div class="perm-box">
@@ -225,26 +226,26 @@
               </div>
 
               <div class="perm-box">
-                <strong data-vi>Tệp bản nhạc (.gp, .gp3, .gp4, .gp5, .gpx) & Âm thanh (MP3/WAV/M4A)</strong>
-                <strong data-en>User-Selected Tab (.gp, .gp3, .gp4, .gp5, .gpx) & Audio Files (MP3/WAV/M4A)</strong>
+                <strong data-vi>Tệp bản nhạc (.gp, .gp3, .gp4, .gp5, .gpx) &amp; Âm thanh (MP3/WAV/M4A)</strong>
+                <strong data-en>User-Selected Tab (.gp, .gp3, .gp4, .gp5, .gpx) &amp; Audio Files (MP3/WAV/M4A)</strong>
                 <span data-vi>Ứng dụng chỉ đọc và xử lý 100% cục bộ trên thiết bị các tệp bản nhạc Guitar Pro hoặc tệp âm
-                  thanh (cho tính năng chuyển âm thanh sang Tab) do bạn chủ động chọn qua hộp thoại hệ thống (Files /
+                  thanh (cho tính năng chuyển âm thanh sang Tab) do bạn chủ động chọn qua trình chọn tệp hệ thống (Files /
                   Document Picker), cũng như xuất tệp <code>.gp</code> khi bạn yêu cầu lưu. Tệp không bao giờ được tải
                   lên máy chủ.</span>
                 <span data-en>The app only reads and processes locally on-device Guitar Pro tab files or audio files
-                  (for Audio-to-Tab conversion) explicitly selected by you via the native OS document picker, and saves
-                  exported <code>.gp</code> files at your request. Files are never uploaded to any server.</span>
+                  (for Audio-to-Tab conversion) explicitly selected by you via the native iOS Files / Document Picker,
+                  and saves exported <code>.gp</code> files at your request. Files are never uploaded to any server.</span>
               </div>
 
               <div class="perm-box">
-                <strong data-vi>Cập nhật ứng dụng & phần mềm cần đàn (Firmware)</strong>
-                <strong data-en>App & Hardware Firmware Updates</strong>
-                <span data-vi>Khi có Internet, ứng dụng chỉ kiểm tra phiên bản mới trên App Store/Google Play hoặc tải
-                  gói cập nhật phần cứng cần đàn qua HTTPS từ <code>nguyenhuutuong1222-bit.github.io</code>, không thu
-                  thập hay gửi dữ liệu cá nhân.</span>
-                <span data-en>While online, the app only checks for newer App Store/Google Play releases or downloads
-                  Smart Guitar hardware firmware updates over HTTPS from
-                  <code>nguyenhuutuong1222-bit.github.io</code> without collecting or sending personal data.</span>
+                <strong data-vi>Cập nhật ứng dụng &amp; phần mềm cần đàn (Firmware)</strong>
+                <strong data-en>App &amp; Hardware Firmware Updates</strong>
+                <span data-vi>Khi có Internet, ứng dụng chỉ kiểm tra phiên bản mới trên App Store hoặc tải gói cập nhật
+                  phần cứng cần đàn qua HTTPS từ <code>nguyenhuutuong1222-bit.github.io</code>, không thu thập hay gửi
+                  dữ liệu cá nhân.</span>
+                <span data-en>While online, the app only checks for newer App Store releases or downloads Smart Guitar
+                  hardware firmware updates over HTTPS from <code>nguyenhuutuong1222-bit.github.io</code> without
+                  collecting or sending personal data.</span>
               </div>
 
               <div class="perm-box">
@@ -263,44 +264,23 @@
                     style="color:#b57c1c; font-weight:700; text-decoration:underline;">Google Privacy Policy</a>. All
                   written lessons and practice tools remain fully functional offline.</span>
               </div>
-              <div class="perm-box">
-                <strong data-vi>Google Firebase (Android Analytics &amp; Firestore)</strong>
-                <strong data-en>Google Firebase (Android Analytics &amp; Firestore)</strong>
-                <span data-vi>Trên phiên bản Android, dịch vụ Firebase Analytics (thống kê ẩn danh, đã tắt mã quảng cáo)
-                  và Cloud Firestore (lưu góp ý người dùng tự gửi) được vận hành bởi Google qua kết nối mã hóa HTTPS
-                  theo <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer"
-                    style="color:#b57c1c; font-weight:700; text-decoration:underline;">Chính sách Quyền riêng tư của
-                    Google</a>.</span>
-                <span data-en>On Android, Firebase Analytics (anonymous usage stats with Advertising ID disabled) and
-                  Cloud Firestore (voluntary user feedback) are operated by Google over HTTPS under the <a
-                    href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer"
-                    style="color:#b57c1c; font-weight:700; text-decoration:underline;">Google Privacy Policy</a>.</span>
-              </div>
             </div>
           </section>
 
           <section id="sec-storage" class="legal-block">
-            <h2 data-vi>3. Lưu trữ, Bảo mật &amp; Quyền xóa dữ liệu</h2>
-            <h2 data-en>3. Storage, Security &amp; Data Deletion</h2>
+            <h2 data-vi>3. Lưu trữ cục bộ &amp; Quyền kiểm soát của người dùng</h2>
+            <h2 data-en>3. Local Storage &amp; Full User Control</h2>
             <ul data-vi>
-              <li>Mọi dữ liệu truyền qua mạng (bao gồm thống kê ẩn danh và góp ý trên Android) đều được <strong>mã hóa khi truyền tải qua HTTPS</strong>.</li>
               <li>Mọi cài đặt giao diện (Sáng/Tối, Ngôn ngữ), chuỗi ngày luyện tập (Streak) và bài học hoàn thành đều
-                lưu cục bộ trên thiết bị của bạn (<code>localStorage</code> / App Sandbox).</li>
+                lưu cục bộ trên thiết bị của bạn (<code>localStorage</code> / iOS App Sandbox).</li>
               <li>Bạn có thể xóa sạch lịch sử tiến độ bất kỳ lúc nào ngay trong ứng dụng tại mục <strong>Tiến độ → Đặt
                   lại tiến độ</strong>, hoặc gỡ cài đặt ứng dụng để xóa toàn bộ dữ liệu cục bộ.</li>
-              <li>Nếu bạn đã gửi Góp ý/Báo lỗi trên Android và muốn xóa nội dung đó (bao gồm thông tin liên hệ nếu có),
-                vui lòng gửi email tới <a href="mailto:nguyenhuutuong1222@gmail.com"
-                  style="color:#b57c1c; font-weight:700; text-decoration:underline;">nguyenhuutuong1222@gmail.com</a>.</li>
             </ul>
             <ul data-en>
-              <li>All data transmitted over the Internet (including anonymous Android analytics and feedback) is <strong>encrypted in transit via HTTPS</strong>.</li>
               <li>All preferences (Theme, Language), practice streaks, and completed lessons are stored locally inside
-                your device's sandboxed storage.</li>
+                your device's iOS sandboxed storage.</li>
               <li>You can erase your practice history anytime inside the app via <strong>Progress → Reset
                   Progress</strong>, or uninstall the app to remove all local data immediately.</li>
-              <li>If you submitted Feedback on Android and wish to delete that submission (including any optional
-                contact details), please email <a href="mailto:nguyenhuutuong1222@gmail.com"
-                  style="color:#b57c1c; font-weight:700; text-decoration:underline;">nguyenhuutuong1222@gmail.com</a>.</li>
             </ul>
           </section>
 
@@ -308,14 +288,14 @@
             <h2 data-vi>4. Quyền riêng tư của trẻ em (Tuân thủ COPPA)</h2>
             <h2 data-en>4. Children's Privacy (COPPA Compliance)</h2>
             <p data-vi>
-              Smart Guitar dành cho đối tượng người dùng phổ thông từ 13 tuổi trở lên. Vì ứng dụng không thu thập dữ liệu
-              cá nhân, không chứa quảng cáo và không có tính năng trò chuyện công khai, chúng tôi tuân thủ COPPA và không
-              cố ý thu thập bất kỳ dữ liệu cá nhân nào từ trẻ em dưới 13 tuổi.
+              Smart Guitar dành cho đối tượng người dùng phổ thông từ 13 tuổi trở lên. Vì ứng dụng iOS không thu thập dữ
+              liệu cá nhân, không chứa quảng cáo và không có tính năng trò chuyện công khai, chúng tôi tuân thủ COPPA
+              và không cố ý thu thập bất kỳ dữ liệu cá nhân nào từ trẻ em dưới 13 tuổi.
             </p>
             <p data-en>
-              Smart Guitar is intended for general audiences aged 13 and older. Because we collect zero personal
-              information and display zero third-party advertisements, we comply with COPPA and do not knowingly collect
-              personal information from children under 13.
+              Smart Guitar is intended for general audiences aged 13 and older. Because the iOS app collects zero
+              personal information and displays zero third-party advertisements, we comply with COPPA and do not
+              knowingly collect personal information from children under 13.
             </p>
           </section>
 
@@ -347,10 +327,11 @@
     <div class="container footer-row">
       <div>
         <strong style="color:#fff;">Smart Guitar</strong> —
-        <span data-vi>Chính sách Quyền riêng tư Chính thức (iOS & Android). © 2026 Nguyễn Hữu Tường.</span>
-        <span data-en>Official Privacy Policy (iOS & Android). © 2026 Nguyen Huu Tuong.</span>
+        <span data-vi>Chính sách Quyền riêng tư Chính thức (iOS). © 2026 Nguyễn Hữu Tường.</span>
+        <span data-en>Official Privacy Policy (iOS). © 2026 Nguyen Huu Tuong.</span>
       </div>
       <div class="footer-links">
+        <a href="privacy-android.html"><span data-vi>Chính sách Android</span><span data-en>Android Privacy</span></a>
         <a href="index.html"><span data-vi>Trang chủ</span><span data-en>Home</span></a>
         <a href="index.html#support"><span data-vi>Trung tâm Hỗ trợ</span><span data-en>Support Center</span></a>
         <a href="mailto:nguyenhuutuong1222@gmail.com">nguyenhuutuong1222@gmail.com</a>
