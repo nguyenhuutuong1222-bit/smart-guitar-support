@@ -7,8 +7,8 @@
   <meta name="description" content="Step-by-step interactive guitar lessons, Smart RGB LED fretboard sync, Guitar Pro tab player, studio tuner, and official customer support for Smart Guitar on iOS & Android." />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="apple-touch-icon" href="assets/icon.png" />
-  <link rel="stylesheet" href="styles.css?v=4.2" />
-  <script src="app.js?v=4.2"></script>
+  <link rel="stylesheet" href="styles.css?v=4.6" />
+  <script src="app.js?v=4.6"></script>
 </head>
 <body>
   <!-- Minimalist Fretello-Inspired Top Navigation -->
@@ -35,6 +35,10 @@
           <a href="#how-it-works" class="nav-link" data-section="how-it-works">
             <span data-vi>Tính năng</span>
             <span data-en>How it works</span>
+          </a>
+          <a href="#firmware" class="nav-link" data-section="firmware">
+            <span data-vi>Firmware</span>
+            <span data-en>Firmware</span>
           </a>
           <a href="#support" class="nav-link" data-section="support">
             <span data-vi>Hỗ trợ</span>
@@ -541,6 +545,160 @@
     </div>
   </section>
 
+  <!-- Section 2B: Concise Firmware Version & App Update Guide -->
+  <section id="firmware" class="section-firmware">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="eyebrow-gold" data-vi>Phần mềm Cần Đàn Smart Guitar</span>
+        <span class="eyebrow-gold" data-en>Smart Guitar Firmware</span>
+        <h2 data-vi>Phiên bản Firmware mới nhất</h2>
+        <h2 data-en>Latest Firmware Version</h2>
+        <p class="lead" data-vi>
+          Cập nhật trực tiếp trong ứng dụng Smart Guitar để giữ cần đàn đèn LED luôn ổn định và mượt mà.
+        </p>
+        <p class="lead" data-en>
+          Update directly inside the Smart Guitar app to keep your LED fretboard running smoothly.
+        </p>
+      </div>
+
+      <!-- Release Summary Banner: Version, Date, Size & Concise Notes -->
+      <article class="fw-release-banner">
+        <div class="fw-release-banner-top">
+          <div class="fw-release-heading">
+            <div class="fw-version-hero" id="fw-version">v1.1.2</div>
+            <span class="fw-status-pill">
+              <span class="phone-live-dot"></span>
+              <span data-vi>Bản mới nhất</span>
+              <span data-en>Latest Version</span>
+            </span>
+          </div>
+
+          <div class="fw-release-pills">
+            <div class="fw-release-pill">
+              <span class="fw-pill-label" data-vi>Ngày phát hành</span>
+              <span class="fw-pill-label" data-en>Release Date</span>
+              <strong class="fw-pill-value" id="fw-date">2026-12-15</strong>
+            </div>
+            <div class="fw-release-pill">
+              <span class="fw-pill-label" data-vi>Dung lượng</span>
+              <span class="fw-pill-label" data-en>Package Size</span>
+              <strong class="fw-pill-value" id="fw-size">1.51 MB (1,545 KB)</strong>
+            </div>
+            <div class="fw-release-pill fw-release-pill-models">
+              <span class="fw-pill-label" data-vi>Dòng đàn hỗ trợ</span>
+              <span class="fw-pill-label" data-en>Supported Guitars</span>
+              <strong class="fw-pill-value">
+                <span id="fw-models-vi" data-vi>Guitar Acoustic &amp; Guitar Điện</span>
+                <span id="fw-models-en" data-en>Acoustic &amp; Electric Guitar</span>
+              </strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="fw-changelog-box">
+          <div class="fw-changelog-title" data-vi>Nội dung cập nhật</div>
+          <div class="fw-changelog-title" data-en>What's New</div>
+          <p id="fw-changelog-vi" data-vi>Rút ngắn thời gian nhấn giữ nút đổi chế độ Wi-Fi / Bluetooth từ 3 giây xuống 2 giây.</p>
+          <p id="fw-changelog-en" data-en>Reduced button hold duration to switch between Wi-Fi and Bluetooth mode from 3s to 2s.</p>
+        </div>
+      </article>
+
+      <!-- Step-by-Step Interactive Screenshot Carousel -->
+      <div class="fw-steps-wrap">
+        <div class="gallery-head-bar">
+          <div class="gallery-head-copy">
+            <h3 data-vi>Hướng dẫn cập nhật từng bước bằng App</h3>
+            <h3 data-en>Step-by-Step In-App Update Guide</h3>
+            <p data-vi>Vuốt qua 4 bước hoặc chạm vào từng màn hình để phóng to xem chi tiết.</p>
+            <p data-en>Swipe through all 4 steps or tap any screen to view full details.</p>
+          </div>
+
+          <div class="gallery-controls">
+            <span class="swipe-hint-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 8 4 4-4 4"/><path d="M2 12h20"/><path d="m6 8-4 4 4 4"/></svg>
+              <span data-vi>Vuốt xem từng bước</span>
+              <span data-en>Swipe steps</span>
+            </span>
+            <button type="button" id="fw-steps-prev-btn" class="gallery-nav-btn" aria-label="Previous Firmware Step">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" id="fw-steps-next-btn" class="gallery-nav-btn" aria-label="Next Firmware Step">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="gallery-viewport">
+          <div id="fw-steps-track" class="gallery-track feature-screens-track" role="region" aria-label="Step-by-Step Firmware Update Screenshots">
+            <article class="feature-screen-card fw-step-card"
+              data-title-vi="Bước 1 • Kết nối đàn &amp; mở Kiểm tra cập nhật"
+              data-title-en="Step 1 • Connect Guitar &amp; Check for Updates"
+              data-desc-vi="Kết nối Smart Guitar qua Bluetooth hoặc Wi-Fi (pin đàn trên 20%, điện thoại có Internet), rồi bấm Kiểm tra cập nhật trong mục Phần mềm cần đàn."
+              data-desc-en="Connect your guitar via Bluetooth or Wi-Fi (battery above 20% and Internet active), then tap Check for Updates inside Smart Guitar Firmware.">
+              <img src="assets/firmware/step-1-connect.png" alt="Bước 1: Kết nối đàn và kiểm tra cập nhật" loading="lazy" />
+              <div class="slide-top-bar">
+                <span class="slide-zoom-pill" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+                </span>
+              </div>
+            </article>
+
+            <article class="feature-screen-card fw-step-card"
+              data-title-vi="Bước 2 • Xem thông tin &amp; Xác nhận tải về"
+              data-title-en="Step 2 • Review Details &amp; Confirm Update"
+              data-desc-vi="Khi có bản mới, App hiển thị số phiên bản, dung lượng và nội dung cải tiến. Bấm Tải &amp; Cập nhật để bắt đầu."
+              data-desc-en="When a new version is found, review the version, package size, and release notes, then tap Download &amp; Update.">
+              <img src="assets/firmware/step-2-confirm.png" alt="Bước 2: Xác nhận phiên bản mới" loading="lazy" />
+              <div class="slide-top-bar">
+                <span class="slide-zoom-pill" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+                </span>
+              </div>
+            </article>
+
+            <article class="feature-screen-card fw-step-card"
+              data-title-vi="Bước 3 • Chờ thanh tiến trình đạt 100%"
+              data-title-en="Step 3 • Wait Until Progress Reaches 100%"
+              data-desc-vi="Giữ màn hình sáng và không tắt nguồn đàn trong lúc thanh tiến trình cập nhật chạy đồng bộ trên App và đèn cần đàn."
+              data-desc-en="Keep the app open and do not turn off your guitar while the update progress completes on both the app and LED fretboard.">
+              <img src="assets/firmware/step-3-progress.png" alt="Bước 3: Đang cập nhật phần mềm đàn" loading="lazy" />
+              <div class="slide-top-bar">
+                <span class="slide-zoom-pill" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+                </span>
+              </div>
+            </article>
+
+            <article class="feature-screen-card fw-step-card"
+              data-title-vi="Bước 4 • Hoàn tất &amp; Tự khởi động lại"
+              data-title-en="Step 4 • Completed &amp; Ready to Play"
+              data-desc-vi="Đàn tự khởi động lại, App báo Cập nhật hoàn tất và hiển thị phiên bản mới nhất ngay trong thẻ Phần mềm cần đàn."
+              data-desc-en="Your guitar restarts automatically, shows the completion notice, and displays the latest firmware version in the app.">
+              <img src="assets/firmware/step-4-complete.png" alt="Bước 4: Cập nhật hoàn tất" loading="lazy" />
+              <div class="slide-top-bar">
+                <span class="slide-zoom-pill" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+                </span>
+              </div>
+            </article>
+          </div>
+
+          <div class="gallery-dots" role="tablist" aria-label="Firmware Steps Pagination">
+            <button type="button" class="gallery-dot is-active" aria-label="Firmware Step 1"></button>
+            <button type="button" class="gallery-dot" aria-label="Firmware Step 2"></button>
+            <button type="button" class="gallery-dot" aria-label="Firmware Step 3"></button>
+            <button type="button" class="gallery-dot" aria-label="Firmware Step 4"></button>
+          </div>
+        </div>
+
+        <div class="fw-safety-note">
+          <span data-vi><strong>Lưu ý:</strong> Giữ ứng dụng mở và không tắt nguồn đàn trong lúc đang cập nhật.</span>
+          <span data-en><strong>Note:</strong> Keep the app open and do not power off your guitar while updating.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Section 3: Official Concierge Support & Interactive FAQ (Apple App Review Compliant) -->
   <section id="support" class="section-support">
     <div class="container support-split">
@@ -738,6 +896,7 @@
       <div class="footer-links">
         <a href="#home"><span data-vi>Trang chủ</span><span data-en>Home</span></a>
         <a href="#showcase"><span data-vi>Hình ảnh</span><span data-en>Gallery</span></a>
+        <a href="#firmware"><span data-vi>Firmware</span><span data-en>Firmware</span></a>
         <a href="#support"><span data-vi>Hỗ trợ</span><span data-en>Support</span></a>
         <a href="privacy.html"><span data-vi>Chính sách Quyền riêng tư</span><span data-en>Privacy Policy</span></a>
         <a href="https://mail.google.com/mail/?view=cm&fs=1&to=nguyenhuutuong1222@gmail.com" target="_blank" rel="noopener noreferrer">nguyenhuutuong1222@gmail.com</a>

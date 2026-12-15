@@ -11,6 +11,14 @@
     return nav.startsWith('vi') ? 'vi' : 'en';
   }
 
+  function centerActiveNavLink() {
+    const navLinks = document.querySelector('.nav-links');
+    if (!navLinks) return;
+    const active = navLinks.querySelector('.nav-link.is-active');
+    if (!active || navLinks.scrollWidth <= navLinks.clientWidth) return;
+    navLinks.scrollLeft = Math.max(0, active.offsetLeft - (navLinks.clientWidth - active.offsetWidth) / 2);
+  }
+
   function applyLang(lang) {
     document.documentElement.setAttribute('lang', lang);
     document.documentElement.setAttribute('data-lang', lang);
@@ -28,6 +36,7 @@
     if (typeof window.__syncLightboxCaption === 'function') {
       window.__syncLightboxCaption();
     }
+    centerActiveNavLink();
   }
 
   // Set language immediately before first paint
@@ -47,6 +56,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     applyLang(document.documentElement.getAttribute('data-lang') || 'vi');
+    centerActiveNavLink();
 
     // Sticky Header Blur on Scroll
     const header = document.querySelector('.site-header');
@@ -273,6 +283,7 @@
 
     initSwipeCarousel('gallery-track', '.gallery-slide', '#showcase .gallery-dot', 'gallery-prev-btn', 'gallery-next-btn');
     initSwipeCarousel('feature-screens-track', '.feature-screen-card', '#how-it-works .gallery-dot', 'features-prev-btn', 'features-next-btn');
+    initSwipeCarousel('fw-steps-track', '.feature-screen-card', '#firmware .gallery-dot', 'fw-steps-prev-btn', 'fw-steps-next-btn');
 
     // Copy Official Support Email
     const copyBtn = document.getElementById('copy-email-btn');
@@ -358,5 +369,68 @@
         );
       });
     }
+
+    // Live Hardware Firmware Manifest Loader (Auto-updates version & release notes)
+    (async function loadFirmwareManifest() {
+      const verEl = document.getElementById('fw-version');
+      if (!verEl) return;
+      try {
+        const resp = await fetch('firmware/manifest.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!resp.ok) return;
+        const data = await resp.json();
+        if (!data || typeof data !== 'object') return;
+
+        if (data.version) {
+          verEl.textContent = 'v' + String(data.version).replace(/^v/i, '');
+        }
+        const dateEl = document.getElementById('fw-date');
+        if (dateEl && data.releasedAt) dateEl.textContent = String(data.releasedAt);
+
+        const sizeEl = document.getElementById('fw-size');
+        if (sizeEl && typeof data.size === 'number' && data.size > 0) {
+          const mb = (data.size / (1024 * 1024)).toFixed(2);
+          const kb = Math.round(data.size / 1024).toLocaleString('en-US');
+          sizeEl.textContent = mb + ' MB (' + kb + ' KB)';
+        }
+
+        const viEl = document.getElementById('fw-changelog-vi');
+        if (viEl && data.changelog_vi) viEl.textContent = String(data.changelog_vi);
+
+        const enEl = document.getElementById('fw-changelog-en');
+        if (enEl && data.changelog_en) enEl.textContent = String(data.changelog_en);
+
+        const modelsViEl = document.getElementById('fw-models-vi');
+        const modelsEnEl = document.getElementById('fw-models-en');
+        if (data.models && typeof data.models === 'object') {
+          const viLabels = [];
+          const enLabels = [];
+          const toFriendlyVi = (raw, key) => {
+            const k = String(key || '').toUpperCase();
+            const r = String(raw || '').trim();
+            if (r === 'Acoustic Guitar') return 'Guitar Acoustic';
+            if (r === 'Electric Guitar') return 'Guitar Điện';
+            if (r && !/ESP32|SG_|MCU|SGOT/i.test(r)) return r;
+            return k.includes('ELEC') ? 'Guitar Điện' : 'Guitar Acoustic';
+          };
+          const toFriendlyEn = (raw, key) => {
+            const k = String(key || '').toUpperCase();
+            const r = String(raw || '').trim();
+            if (r && !/ESP32|SG_|MCU|SGOT/i.test(r)) return r;
+            return k.includes('ELEC') ? 'Electric Guitar' : 'Acoustic Guitar';
+          };
+          Object.entries(data.models).forEach(([key, m]) => {
+            if (!m || typeof m !== 'object') return;
+            const vi = toFriendlyVi(m.label_vi, key);
+            const en = toFriendlyEn(m.label_en, key);
+            if (vi && !viLabels.includes(vi)) viLabels.push(vi);
+            if (en && !enLabels.includes(en)) enLabels.push(en);
+          });
+          if (modelsViEl && viLabels.length > 0) modelsViEl.textContent = viLabels.join(' & ');
+          if (modelsEnEl && enLabels.length > 0) modelsEnEl.textContent = enLabels.join(' & ');
+        }
+      } catch (_) {
+        // Keep static fallback text if offline or previewed via file://
+      }
+    })();
   });
 })();
