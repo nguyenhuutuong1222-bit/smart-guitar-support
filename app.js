@@ -57,6 +57,10 @@
   document.addEventListener('DOMContentLoaded', () => {
     applyLang(document.documentElement.getAttribute('data-lang') || 'vi');
     centerActiveNavLink();
+    const navPrivacyLink = document.getElementById('nav-privacy-link');
+    if (navPrivacyLink && /Android/i.test(navigator.userAgent || '')) {
+      navPrivacyLink.setAttribute('href', 'privacy-android.html');
+    }
 
     // Sticky Header Blur on Scroll
     const header = document.querySelector('.site-header');
