@@ -74,8 +74,8 @@
         <h1 data-vi>Chính sách Quyền riêng tư — Android</h1>
         <h1 data-en>Privacy Policy — Android</h1>
         <p style="color:rgba(255,255,255,0.75); font-size:0.98rem;">
-          <span data-vi>Ứng dụng: <strong>Smart Guitar - Học Đàn Trực Quan</strong> (Android) • Hiệu lực: 15/12/2026</span>
-          <span data-en>Application: <strong>Smart Guitar</strong> (Android) • Effective Date: December 15, 2026</span>
+          <span data-vi>Ứng dụng: <strong>Smart Guitar - Học Đàn Trực Quan</strong> (Android) • Hiệu lực: 22/12/2026</span>
+          <span data-en>Application: <strong>Smart Guitar</strong> (Android) • Effective Date: December 22, 2026</span>
         </p>
         <div class="platform-switch" role="navigation" aria-label="Platform Privacy Policy">
           <a href="privacy.html" class="platform-pill">
@@ -124,8 +124,8 @@
           <span class="ph-badge" data-en>On-Device DSP</span>
           <h3 data-vi>Tín hiệu Microphone</h3>
           <h3 data-en>Microphone Audio</h3>
-          <p data-vi>Phân tích tần số dây đàn tức thời ngay trong RAM, tuyệt đối không ghi âm hay tải lên mạng.</p>
-          <p data-en>Real-time pitch detection happens strictly in local RAM — never recorded, saved, or uploaded.</p>
+          <p data-vi>Phân tích tần số dây đàn &amp; hợp âm trực tiếp ngay trong RAM (Tuner &amp; Live Chords), tuyệt đối không ghi âm hay tải lên mạng.</p>
+          <p data-en>Real-time pitch &amp; live chord detection happens strictly in local RAM (Tuner &amp; Live Chords) — never recorded, saved, or uploaded.</p>
         </div>
 
         <div class="ph-card">
@@ -193,8 +193,8 @@
               <div class="perm-box">
                 <strong data-vi>Micro (<code>RECORD_AUDIO</code>, <code>MODIFY_AUDIO_SETTINGS</code>)</strong>
                 <strong data-en>Microphone (<code>RECORD_AUDIO</code>, <code>MODIFY_AUDIO_SETTINGS</code>)</strong>
-                <span data-vi>Chỉ dùng khi bạn mở Tuner hoặc nhận diện nốt để phân tích tần số dây đàn theo thời gian thực trong RAM. Âm thanh được hủy ngay lập tức — <strong>không ghi âm, không lưu tệp, không tải lên mạng</strong>.</span>
-                <span data-en>Used solely in the Chromatic Tuner or pitch detection to analyze guitar string frequencies in real time in RAM. Audio is discarded immediately — <strong>never recorded, saved, or uploaded</strong>.</span>
+                <span data-vi>Chỉ dùng khi bạn mở Tuner, nhận diện nốt hoặc nhận diện hợp âm trực tiếp (Live Chord Detection) để phân tích tần số âm thanh theo thời gian thực trong RAM. Âm thanh được hủy ngay lập tức — <strong>không ghi âm, không lưu tệp, không tải lên mạng</strong>.</span>
+                <span data-en>Used solely in the Chromatic Tuner, pitch detection, or Live Chord Detection to analyze audio frequencies in real time in RAM. Audio is discarded immediately — <strong>never recorded, saved, or uploaded</strong>.</span>
               </div>
 
               <div class="perm-box">
@@ -207,8 +207,8 @@
               <div class="perm-box">
                 <strong data-vi>Mạng &amp; Wi-Fi nội bộ (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>)</strong>
                 <strong data-en>Network &amp; Local Wi-Fi (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>)</strong>
-                <span data-vi>Dùng để giao tiếp cục bộ (<code>ws://</code>) với mạch cần đàn trong mạng Wi-Fi gia đình, phát video bài giảng nhúng, kiểm tra cập nhật và gửi thống kê ẩn danh hoặc góp ý.</span>
-                <span data-en>Used for local WebSocket (<code>ws://</code>) communication with your guitar hardware on your local Wi-Fi network, loading optional embedded videos, checking for updates, and sending anonymous analytics or user-submitted feedback.</span>
+                <span data-vi>Dùng để giao tiếp cục bộ (<code>ws://</code>) với mạch cần đàn trong mạng Wi-Fi gia đình, phát video bài giảng nhúng, tra cứu YouTube Hợp âm / tải kho hợp âm JSON / gửi yêu cầu bài hát ẩn danh (tùy chọn), kiểm tra cập nhật và gửi thống kê ẩn danh hoặc góp ý.</span>
+                <span data-en>Used for local WebSocket (<code>ws://</code>) communication with your guitar hardware on your local Wi-Fi network, loading optional embedded videos, optional YouTube Chords search / chord map JSON download / anonymous song requests, checking for updates, and sending anonymous analytics or user-submitted feedback.</span>
               </div>
 
               <div class="perm-box">
@@ -225,13 +225,15 @@
             <h2 data-en>3. Third-Party Services &amp; Online Features</h2>
             <ul data-vi>
               <li><strong>Không quảng cáo:</strong> Không nhúng mạng quảng cáo bên thứ ba (như AdMob) và không sử dụng Advertising ID.</li>
-              <li><strong>Video bài giảng nhúng (YouTube):</strong> Một số bài học lý thuyết có nhúng video hướng dẫn từ YouTube qua trang phát tĩnh chính thức của chúng tôi; khi xem lúc có mạng sẽ áp dụng <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color:#b57c1c; font-weight:700; text-decoration:underline;">Chính sách Quyền riêng tư của Google</a>. Toàn bộ bài viết và công cụ luyện tập vẫn hoạt động đầy đủ ngoại tuyến.</li>
+              <li><strong>YouTube API Services &amp; Video nhúng (Bài học &amp; YouTube Hợp âm):</strong> Một số bài học lý thuyết và tính năng <strong>YouTube Hợp âm</strong> sử dụng <strong>YouTube API Services</strong>, trình phát nhúng chính thức qua trang phát tĩnh của chúng tôi (<code>nguyenhuutuong1222-bit.github.io</code>) và trình chọn video YouTube trong ứng dụng. Khi sử dụng lúc có mạng, việc phát video tuân theo <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer" style="color:#b57c1c; font-weight:700; text-decoration:underline;">Điều khoản Dịch vụ của YouTube</a> và áp dụng <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color:#b57c1c; font-weight:700; text-decoration:underline;">Chính sách Quyền riêng tư của Google</a>. Toàn bộ bài viết và công cụ luyện tập vẫn hoạt động đầy đủ ngoại tuyến.</li>
+              <li><strong>Dịch vụ Tra cứu &amp; Thư viện Hợp âm trực tuyến (<code>smart-guitar-backend.onrender.com</code>):</strong> Khi bạn chủ động dùng tính năng <strong>YouTube Hợp âm</strong> lúc có Internet, ứng dụng kết nối qua HTTPS chỉ để chuyển tiếp từ khóa tìm kiếm YouTube Data API v3 (lưu đệm ẩn danh không kèm ID người dùng/thiết bị tối đa 7 ngày), tải dữ liệu hợp âm JSON có sẵn (tên hợp âm &amp; mốc thời gian), và gửi yêu cầu bài hát ẩn danh (<code>videoId</code>, tiêu đề/kênh công khai, ngôn ngữ ứng dụng) chỉ khi bạn bấm <em>"Yêu cầu thêm hợp âm"</em>. Không thu thập thông tin cá nhân và <strong>không tải tệp âm thanh lên máy chủ</strong>.</li>
               <li><strong>Cập nhật ứng dụng &amp; phần mềm cần đàn (Firmware):</strong> Khi có Internet, ứng dụng chỉ tải tệp thông tin và gói cập nhật tĩnh qua HTTPS từ máy chủ lưu trữ chính thức của chúng tôi (<code>nguyenhuutuong1222-bit.github.io</code>) để nhắc phiên bản mới trên Google Play hoặc cập nhật phần cứng cần đàn Smart Guitar, không gửi dữ liệu cá nhân.</li>
               <li><strong>Google Firebase:</strong> Dịch vụ Firebase Analytics và Cloud Firestore được vận hành bởi Google theo <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color:#b57c1c; font-weight:700; text-decoration:underline;">Chính sách Bảo mật của Google/Firebase</a>.</li>
             </ul>
             <ul data-en>
               <li><strong>Zero Ads:</strong> Contains zero third-party advertising networks (no AdMob) and zero Android Advertising ID tracking.</li>
-              <li><strong>Embedded Lesson Videos (YouTube):</strong> Selected theory lessons embed instructional YouTube videos via our official static player page; when viewed online, the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color:#b57c1c; font-weight:700; text-decoration:underline;">Google Privacy Policy</a> applies. All written lessons and practice tools work fully offline.</li>
+              <li><strong>YouTube API Services &amp; Embedded Player (Lessons &amp; YouTube Chords):</strong> Selected theory lessons and the <strong>YouTube Chords</strong> feature use <strong>YouTube API Services</strong>, the official embedded player via our static player page (<code>nguyenhuutuong1222-bit.github.io</code>), and an optional in-app YouTube video picker. When used online, playback is governed by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer" style="color:#b57c1c; font-weight:700; text-decoration:underline;">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color:#b57c1c; font-weight:700; text-decoration:underline;">Google Privacy Policy</a>. All written lessons and practice tools work fully offline.</li>
+              <li><strong>Online Search &amp; Chord Library Service (<code>smart-guitar-backend.onrender.com</code>):</strong> When you actively use <strong>YouTube Chords</strong> online, the app connects over HTTPS solely to proxy YouTube Data API v3 search queries (cached anonymously without user or device IDs for up to 7 days), download pre-analyzed chord maps (chord names &amp; timestamps JSON only), and queue anonymous song requests (<code>videoId</code>, public video title/channel, app language) only when you explicitly tap <em>"Request chords"</em>. Zero personal data and <strong>zero audio uploads</strong>.</li>
               <li><strong>App &amp; Hardware Firmware Updates:</strong> When online, the app only fetches static update metadata or packages over HTTPS from our official static hosting server (<code>nguyenhuutuong1222-bit.github.io</code>) to notify of newer Google Play releases or update Smart Guitar hardware, without sending personal data.</li>
               <li><strong>Google Firebase:</strong> Firebase Analytics and Cloud Firestore are operated by Google under the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color:#b57c1c; font-weight:700; text-decoration:underline;">Google/Firebase Privacy Policy</a>.</li>
             </ul>
@@ -242,12 +244,12 @@
             <h2 data-en>4. Storage, Security &amp; Data Deletion</h2>
             <ul data-vi>
               <li>Mọi dữ liệu truyền qua Internet đều được <strong>mã hóa khi truyền tải qua HTTPS</strong>.</li>
-              <li>Cài đặt, chuỗi ngày luyện tập (Streak), mẫu nhạc đệm và tiến độ bài học được lưu cục bộ trên máy. Bạn có thể xóa lịch sử luyện tập tại <strong>Tiến độ → Đặt lại tiến độ</strong>, xóa mẫu nhạc đệm trong <strong>Backing Track</strong>, hoặc gỡ cài đặt ứng dụng để xóa toàn bộ dữ liệu cục bộ.</li>
+              <li>Cài đặt, chuỗi ngày luyện tập (Streak), mẫu nhạc đệm, bản đồ hợp âm YouTube đã lưu và tiến độ bài học được lưu cục bộ trên máy. Bạn có thể xóa lịch sử luyện tập tại <strong>Tiến độ → Đặt lại tiến độ</strong>, xóa mẫu nhạc đệm trong <strong>Backing Track</strong>, xóa bản đồ hợp âm tại <strong>YouTube Hợp âm → Bài hát đã lưu (biểu tượng đánh dấu) → ✕</strong>, hoặc gỡ cài đặt ứng dụng để xóa toàn bộ dữ liệu cục bộ.</li>
               <li>Nếu bạn đã gửi Góp ý/Báo lỗi và muốn xóa nội dung đó (bao gồm thông tin liên hệ nếu có), vui lòng gửi email tới <a href="mailto:nguyenhuutuong1222@gmail.com" style="color:#b57c1c; font-weight:700; text-decoration:underline;">nguyenhuutuong1222@gmail.com</a>.</li>
             </ul>
             <ul data-en>
               <li>All data transmitted over the Internet is <strong>encrypted in transit via HTTPS</strong>.</li>
-              <li>Preferences, practice streaks, custom backing tracks, and lesson progress are stored locally on your device. You can erase your practice history via <strong>Progress → Reset Progress</strong>, delete saved backing tracks inside <strong>Backing Track</strong>, or uninstall the app to remove all local data.</li>
+              <li>Preferences, practice streaks, custom backing tracks, saved YouTube chord timelines, and lesson progress are stored locally on your device. You can erase your practice history via <strong>Progress → Reset Progress</strong>, delete saved backing tracks inside <strong>Backing Track</strong>, remove saved chord timelines via <strong>YouTube Chords → Saved Songs (bookmark icon) → ✕</strong>, or uninstall the app to remove all local data.</li>
               <li>If you submitted Feedback and wish to delete that submission (including any optional contact details), please email <a href="mailto:nguyenhuutuong1222@gmail.com" style="color:#b57c1c; font-weight:700; text-decoration:underline;">nguyenhuutuong1222@gmail.com</a>.</li>
             </ul>
           </section>
