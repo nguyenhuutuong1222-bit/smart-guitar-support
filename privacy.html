@@ -168,7 +168,7 @@
               xây dựng theo triết lý <em>Offline-First &amp; Privacy-by-Design</em>. Chúng tôi <strong>không tích hợp SDK
                 thống kê hay theo dõi, không thu thập dữ liệu cá nhân hay mã định danh thiết bị</strong>, không yêu cầu tạo
               tài khoản và không bán hay chia sẻ bất kỳ thông tin cá nhân nào cho bên thứ ba. Các tính năng tra cứu trực
-              tuyến tùy chọn (tìm kiếm YouTube Hợp âm &amp; gửi yêu cầu thêm hợp âm) chỉ trao đổi dữ liệu ẩn danh theo
+              tuyến tùy chọn (tìm kiếm Đề xuất Hợp âm &amp; gửi yêu cầu thêm hợp âm) chỉ trao đổi dữ liệu ẩn danh theo
               yêu cầu của bạn.
             </p>
             <p data-en>
@@ -176,7 +176,7 @@
               <em>Offline-First &amp; Privacy-by-Design</em> architecture. We integrate <strong>zero analytics or
                 tracking SDKs</strong>, do <strong>not collect personal data or device identifiers</strong>, never rent
               or sell information to third parties, and require no account registration. Optional online lookup features
-              (YouTube Chords search &amp; song requests) exchange only anonymous, user-initiated requests.
+              (Chord Suggestions search &amp; song requests) exchange only anonymous, user-initiated requests.
             </p>
             <p data-vi>
               <em>Lưu ý:</em> Nếu bạn đang sử dụng phiên bản Android trên Google Play, vui lòng xem
@@ -248,9 +248,9 @@
               </div>
 
               <div class="perm-box">
-                <strong data-vi>YouTube API Services &amp; Video nhúng (Bài học &amp; YouTube Hợp âm)</strong>
-                <strong data-en>YouTube API Services &amp; Embedded Player (Lessons &amp; YouTube Chords)</strong>
-                <span data-vi>Một số bài học lý thuyết và tính năng <strong>YouTube Hợp âm</strong> sử dụng
+                <strong data-vi>YouTube API Services &amp; Video nhúng (Bài học &amp; Đề xuất Hợp âm)</strong>
+                <strong data-en>YouTube API Services &amp; Embedded Player (Lessons &amp; Chord Suggestions)</strong>
+                <span data-vi>Một số bài học lý thuyết và tính năng <strong>Đề xuất Hợp âm</strong> sử dụng
                   <strong>YouTube API Services</strong>, trình phát nhúng chính thức qua trang phát tĩnh trên GitHub
                   Pages (<code>nguyenhuutuong1222-bit.github.io</code>) và trình chọn video YouTube trong ứng dụng.
                   Khi sử dụng lúc có Internet, việc phát video tuân theo <a
@@ -260,7 +260,7 @@
                     href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer"
                     style="color:#b57c1c; font-weight:700; text-decoration:underline;">Chính sách Quyền riêng tư của
                     Google</a>. Toàn bộ bài học chữ và công cụ luyện tập vẫn hoạt động đầy đủ ngoại tuyến.</span>
-                <span data-en>Selected theory lessons and the <strong>YouTube Chords</strong> feature use
+                <span data-en>Selected theory lessons and the <strong>Chord Suggestions</strong> feature use
                   <strong>YouTube API Services</strong>, the official embedded player via a static page hosted on GitHub
                   Pages (<code>nguyenhuutuong1222-bit.github.io</code>), and an optional in-app YouTube video picker.
                   When used online, video playback is governed by the <a
@@ -275,13 +275,13 @@
               <div class="perm-box">
                 <strong data-vi>Dịch vụ Tra cứu &amp; Thư viện Hợp âm trực tuyến (<code>smart-guitar-backend.onrender.com</code>)</strong>
                 <strong data-en>Online Search &amp; Chord Library Service (<code>smart-guitar-backend.onrender.com</code>)</strong>
-                <span data-vi>Khi bạn chủ động dùng tính năng <strong>YouTube Hợp âm</strong> lúc có Internet, ứng dụng
+                <span data-vi>Khi bạn chủ động dùng tính năng <strong>Đề xuất Hợp âm</strong> lúc có Internet, ứng dụng
                   kết nối qua HTTPS chỉ để chuyển tiếp từ khóa tìm kiếm YouTube Data API v3 (lưu đệm ẩn danh không kèm
                   ID người dùng/thiết bị tối đa 7 ngày), tải dữ liệu hợp âm JSON có sẵn (tên hợp âm &amp; mốc thời gian),
                   và gửi yêu cầu bài hát ẩn danh (<code>videoId</code>, tiêu đề/kênh công khai, ngôn ngữ ứng dụng) chỉ
                   khi bạn bấm <em>"Yêu cầu thêm hợp âm"</em>. Không thu thập thông tin cá nhân, không tài khoản và
                   <strong>không tải tệp âm thanh lên máy chủ</strong>.</span>
-                <span data-en>When you actively use <strong>YouTube Chords</strong> online, the app connects over
+                <span data-en>When you actively use <strong>Chord Suggestions</strong> online, the app connects over
                   HTTPS solely to proxy YouTube Data API v3 search queries (cached anonymously without user or device IDs
                   for up to 7 days), download pre-analyzed chord maps (chord names &amp; timestamps JSON only), and
                   queue anonymous song requests (<code>videoId</code>, public video title/channel, app language) only
@@ -295,18 +295,18 @@
             <h2 data-vi>3. Lưu trữ cục bộ &amp; Quyền kiểm soát của người dùng</h2>
             <h2 data-en>3. Local Storage &amp; Full User Control</h2>
             <ul data-vi>
-              <li>Mọi cài đặt giao diện (Sáng/Tối, Ngôn ngữ), chuỗi ngày luyện tập (Streak), mẫu nhạc đệm (Backing Track), bản đồ hợp âm YouTube đã lưu và bài học hoàn thành đều
+              <li>Mọi cài đặt giao diện (Sáng/Tối, Ngôn ngữ), chuỗi ngày luyện tập (Streak), mẫu nhạc đệm (Backing Track), bản đồ hợp âm đã lưu và bài học hoàn thành đều
                 lưu cục bộ trên thiết bị của bạn (<code>localStorage</code> / iOS App Sandbox).</li>
               <li>Bạn có thể xóa lịch sử luyện tập tại mục <strong>Tiến độ → Đặt
                   lại tiến độ</strong>, xóa mẫu nhạc đệm trong <strong>Backing Track</strong>, xóa bản đồ hợp âm tại
-                  <strong>YouTube Hợp âm → Bài hát đã lưu (biểu tượng đánh dấu) → ✕</strong>, hoặc gỡ cài đặt ứng dụng để xóa toàn bộ dữ liệu cục bộ.</li>
+                  <strong>Đề xuất Hợp âm → Bài hát đã lưu (biểu tượng đánh dấu) → ✕</strong>, hoặc gỡ cài đặt ứng dụng để xóa toàn bộ dữ liệu cục bộ.</li>
             </ul>
             <ul data-en>
-              <li>All preferences (Theme, Language), practice streaks, custom backing tracks, saved YouTube chord timelines, and completed lessons are stored locally inside
+              <li>All preferences (Theme, Language), practice streaks, custom backing tracks, saved chord timelines, and completed lessons are stored locally inside
                 your device's iOS sandboxed storage.</li>
               <li>You can erase your practice history anytime inside the app via <strong>Progress → Reset
                   Progress</strong>, delete saved backing tracks inside <strong>Backing Track</strong>, remove saved chord timelines via
-                  <strong>YouTube Chords → Saved Songs (bookmark icon) → ✕</strong>, or uninstall the app to remove all local data immediately.</li>
+                  <strong>Chord Suggestions → Saved Songs (bookmark icon) → ✕</strong>, or uninstall the app to remove all local data immediately.</li>
             </ul>
           </section>
 
